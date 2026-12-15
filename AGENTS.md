@@ -49,7 +49,7 @@ docs: clarify setup steps in README
   expected to be CI-affordable and SHOULD run in CI once a pipeline exists. Keeping a
   suite out of CI does **not** lower its status as the source of truth; it only changes
   _where_ it runs.
-- The Superpowers `test-driven-development` skill enforces unit-level
+- The Upshot `upshot-tdd` skill enforces unit-level
   RED-GREEN-REFACTOR. It does **not** provide an e2e/browser harness — the e2e
   stack (Playwright) is wired up per client project and used to validate client flows.
 - **Backend provider modes:** `PROVIDER_MODE=live` (real APIs, default) or
@@ -77,11 +77,11 @@ docs: clarify setup steps in README
 
 ## Tooling & plugins
 
-- The [Superpowers](https://github.com/obra/superpowers) plugin is enabled at the
-  repo level via `.claude/settings.json` (`extraKnownMarketplaces` +
-  `enabledPlugins`), so cloning the repo makes the same skills available. If the
-  install prompt doesn't fire on folder trust, run:
-  `claude plugin install superpowers@superpowers-marketplace`.
+- Development workflow skills come from the [Upshot](https://github.com/octadecimal/upshot)
+  plugin, installed per user rather than by this repo. Install it once with
+  `claude plugin marketplace add octadecimal/upshot` and
+  `claude plugin install upshot@upshot`. Don't also enable Superpowers: Upshot
+  replaces it, and running both duplicates the workflow gates.
 - The repo ships a **local `bloom` plugin** (`.claude/plugins/bloom/`) registered via
   a co-located marketplace (`.claude/plugins/.claude-plugin/marketplace.json`) and
   enabled in `.claude/settings.json`. It provides `/bloom:complete-work` — the
@@ -168,8 +168,8 @@ backend-serve-replay` + `just e2e` at the same time without colliding. Each conf
 
 ## Plan execution
 
-- Execute implementation plans with the **Superpowers
-  `subagent-driven-development`** approach by default — fresh implementer subagent
+- Execute implementation plans with the **Upshot
+  `upshot-tasks`** subagent approach by default — fresh implementer subagent
   per task, a task review after each, and a broad whole-branch review at the end.
   Don't ask which execution mode to use; default to subagent-driven. Carry this
   same default into any `/clear` resume prompt (see Session hygiene).
